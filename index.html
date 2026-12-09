@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vasu Shanmugam Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a senior data engineer and .NET full stack developer. A split grey and black hero with a cut-out portrait, typed job titles and a moving data-stream background, then about, skills, an interactive career route map, filterable projects and contact. Black and white developer portfolio, online resume or CV site.">
+<meta name="description" content="Vasu Shanmugam – Senior Data Engineer and .NET Full Stack Developer, 12+ years, Snowflake, SQL Server, Python, ASP.NET Core. Immediate joiner, Coimbatore or remote.">
+<meta property="og:title" content="Vasu Shanmugam – Senior Data Engineer & .NET Full Stack">
+<meta property="og:description" content="12+ years building Snowflake pipelines and .NET apps for US and Singapore clients. Immediate joiner.">
+<meta property="og:image" content="vasu-headshot.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal site, confident, monochrome, studio-made
+   IDEA the Tomasz Gajda split poster: grey paper left, black slab cut on a diagonal right, portrait standing in the cut
+   PICTURE cut-out portrait on a light disc inside the black slab, data streams flowing behind, tech tags orbiting
+   COLOUR blue-grey #dfe4ec, deep navy #0f1c2e, white, coral #ff8a5c accent (navy complements warm skin)
+   TYPE Poppins 800 display + Poppins text
+   LAYOUT hero split by a diagonal; boxed section titles; black and grey bands alternate; phone stacks title, portrait, links */
+:root{color-scheme:light;--g:#dfe4ec;--g2:#eef1f6;--k:#0f1c2e;--k2:#15253b;--k3:#1d3150;--kl:#2a3d5c;--kt:#9fb0c8;--chip:#c3ccd9;--w:#fff;--ink:#0f1c2e;--mute:#4d5b70;--on:#ff8a5c;--onk:#0f1c2e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--w);color:var(--ink);transition:background .4s;font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.boxh{display:inline-block;border:4px solid currentColor;padding:12px 28px;font-size:clamp(22px,2.6vw,30px);font-weight:800;margin-bottom:28px}
+.center{text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s,box-shadow .3s}
+.nav.solid{background:color-mix(in srgb,var(--k) 92%,transparent);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--kl)}
+.nav .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px)}
+.logo{width:44px;height:44px;display:grid;place-items:center;font-weight:800;font-size:17px;border:3px solid var(--k);text-decoration:none;transition:color .3s,border-color .3s}
+.nav.solid .logo{color:#fff;border-color:#fff}
+.links{margin-left:auto;display:flex;align-items:center;gap:26px}
+.links a{color:#fff;text-decoration:none;font-size:14px;font-weight:500;position:relative}
+.links a:not(.pill)::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:#fff;transition:width .25s}
+.links a:not(.pill):hover::after{width:100%}
+.pill{background:#fff;color:var(--onk)!important;padding:8px 18px;border-radius:99px;font-weight:700!important}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:var(--k);color:#fff;border-radius:8px;font-size:20px;cursor:pointer}
+@media(max-width:860px){.burger{display:block}.links{position:fixed;inset:72px 12px auto 12px;flex-direction:column;align-items:stretch;gap:0;background:var(--k);border-radius:10px;padding:8px;display:none}.links.open{display:flex}.links a{padding:12px 14px}.links a::after{display:none}.pill{text-align:center;margin-top:6px}}
+</style>
+<header class="nav" id="nav"><div class="in">
+  <a class="logo" href="#top" aria-label="Back to top">VS</a>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav class="links" id="links" aria-label="Sections">
+    <a href="#about">About me</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a class="pill" href="#contact">CONTACT ME</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:min(100svh,860px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--g);overflow:hidden}
+.slab{position:absolute;inset:0 0 0 46%;background:var(--k);transition:background .4s;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.slab canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hl{position:relative;z-index:2;align-self:center;padding:110px max(5vw,16px) 60px;max-width:640px;margin-left:auto;width:100%}
+.hi{font-size:clamp(20px,2vw,26px);font-weight:700}
+.hl h1{font-size:clamp(42px,5.6vw,72px);font-weight:800;margin:8px 0 10px}
+.role{font-size:clamp(17px,1.6vw,20px);font-weight:500;min-height:1.6em;color:var(--mute)}
+.role .c{display:inline-block;width:2px;height:1.05em;background:var(--k);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.avail{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--k);transition:background .4s;color:#fff;font-size:14px;font-weight:600;padding:8px 16px 8px 12px;border-radius:99px}
+.avail i{width:10px;height:10px;border-radius:50%;background:var(--on);box-shadow:0 0 0 0 var(--on);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.soc{display:flex;gap:12px;margin-top:26px}
+.soc a{width:46px;height:46px;display:grid;place-items:center;background:var(--chip);border-radius:6px;transition:transform .2s,background .2s}
+.soc a:hover{background:var(--k);transform:translateY(-3px)}.soc a:hover svg{fill:#fff}
+.soc svg{width:20px;height:20px;fill:var(--ink)}
+.hr{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding-top:90px}
+.disc{position:absolute;bottom:0;left:50%;width:min(110%,720px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.42),rgba(220,220,220,.16) 34%,rgba(255,255,255,0) 62%);pointer-events:none}
+.disc::after{content:"";position:absolute;left:50%;top:28%;width:58%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:2px solid rgba(255,255,255,.18);animation:halo 8s ease-in-out infinite}
+@keyframes halo{50%{transform:translateX(-50%) scale(1.06);border-color:rgba(255,255,255,.3)}}
+.port{position:relative;height:auto;width:min(80%,450px);filter:drop-shadow(-6px 0 24px rgba(0,0,0,.5));animation:rise 1s ease-out both}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+.tag{position:absolute;z-index:3;background:#fff;color:var(--k);font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;box-shadow:0 8px 20px rgba(0,0,0,.35);animation:float 6s ease-in-out infinite;white-space:nowrap}
+.tag:nth-of-type(2){animation-delay:-2s}.tag:nth-of-type(3){animation-delay:-4s}.tag:nth-of-type(4){animation-delay:-1s}
+@keyframes float{50%{transform:translateY(-14px)}}
+.scrolld{position:absolute;z-index:3;left:max(5vw,16px);bottom:22px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:10px;text-decoration:none}
+.scrolld::before{content:"";width:2px;height:34px;background:linear-gradient(var(--k) 50%,transparent 50%);background-size:2px 12px;animation:drip 1.2s linear infinite}
+@keyframes drip{to{background-position:0 12px}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.slab{inset:auto 0 0 0;height:52%;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}.hl{padding:100px max(5vw,16px) 10px;margin:0}.hr{padding-top:20px;min-height:440px}.disc{width:min(130%,560px);bottom:-6%}.port{width:min(72%,330px)}.scrolld{display:none}}
+</style>
+<section class="hero" id="top">
+  <div class="slab"><canvas id="streams"></canvas></div>
+  <div class="hl">
+    <div class="hi">Hi, I am</div>
+    <h1>Vasu Shanmugam</h1>
+    <div class="role" aria-live="polite"><span id="typed">Senior Data Engineer</span><span class="c"></span></div>
+    <div class="avail"><i></i>Immediate joiner · Coimbatore or remote</div>
+    <div class="soc">
+      <a href="mailto:shanmugamvasu@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.3 7H4v1.1l8 5.3 8-5.3V7h-.3z"/></svg></a>
+      <a href="https://github.com/Shanmugamvasu" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+      <a href="https://www.linkedin.com/in/vasu-shanmugam-230629422" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 8.5h3V21H3zM9 8.5h2.9v1.7h.1c.4-.8 1.4-1.9 3.1-1.9 3.3 0 3.9 2.2 3.9 5V21h-3v-6.8c0-1.6 0-3.7-2.3-3.7S11.9 12.3 11.9 14v7H9z"/></svg></a>
+    </div>
+  </div>
+  <div class="hr">
+    <div class="disc"></div>
+    <span class="tag" style="left:8%;top:30%">Snowflake</span>
+    <span class="tag" style="right:6%;top:22%">C# · .NET</span>
+    <span class="tag" style="right:10%;top:55%">Python</span>
+    <span class="tag" style="left:12%;top:62%">SQL Server</span>
+    <img class="port" src="vasu.webp" width="760" height="941" alt="Portrait of Vasu Shanmugam">
+  </div>
+  <a class="scrolld" href="#about">Scroll down</a>
+</section>
+
+<style>
+.about .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px 64px;align-items:center;text-align:left}
+.about p{margin:0 0 14px;color:var(--ink);opacity:.85}
+.about .ph{position:relative}
+.about .ph img{width:100%;border-radius:8px;filter:grayscale(1) contrast(1.05);transition:filter .5s}
+.about .ph:hover img{filter:none}
+.about .ph::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:4px solid var(--k);border-radius:8px;z-index:-1}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.nums div{border-top:3px solid var(--k);padding-top:8px}
+.nums b{display:block;font-size:clamp(28px,3.2vw,40px);font-weight:800;line-height:1.1}
+.nums span{font-size:13px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border:3px solid var(--k);font-weight:700;text-decoration:none;background:transparent;font-family:inherit;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover,.btn:focus-visible{background:var(--k);color:#fff}
+@media(max-width:860px){.about .grid{grid-template-columns:minmax(0,1fr)}.about .ph{max-width:360px;margin:0 auto 0 0}}
+@media(max-width:520px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band about" id="about"><div class="wrap center">
+  <h2 class="boxh">ABOUT ME</h2>
+  <div class="grid">
+    <div>
+      <p>I'm a data engineer and .NET full stack developer with 12+ years across India and Singapore. I build Snowflake and SQL Server pipelines and the .NET web and mobile apps that sit on top of them, and I've worked directly with US business stakeholders for the last five years.</p>
+      <p>As Technical Manager at Qantler Technologies I ran data engineering for a US furniture retailer and app delivery for a US parking operator. I'm now heading back to hands-on engineering and architecture, and adding Python for AI (LLM apps, RAG, agents) to the toolkit.</p>
+      <div class="nums">
+        <div><b data-n="12">12+</b><span>years</span></div>
+        <div><b data-n="100">100+</b><span>data jobs run</span></div>
+        <div><b data-n="20">20+</b><span>systems supported</span></div>
+        <div><b data-n="400">400+</b><span>users served</span></div>
+      </div>
+      <p style="margin-top:26px"><a class="btn" href="#journey">See my journey</a></p>
+    </div>
+    <div class="ph"><img src="vasu-headshot.webp" width="640" height="640" alt="Headshot of Vasu Shanmugam" loading="lazy"></div>
+  </div>
+</div></section>
+
+<style>
+.skills{background:var(--g2)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;text-align:center;margin-bottom:40px}
+.sk{background:#fff;border-radius:8px;padding:18px 10px 14px;transition:transform .25s,box-shadow .25s}
+.sk:hover{transform:translateY(-6px);box-shadow:0 12px 24px rgba(0,0,0,.12)}
+.sk .ic{width:52px;height:52px;margin:0 auto 10px;border-radius:12px;display:grid;place-items:center;background:var(--k);color:#fff;font-weight:800;font-size:16px;transition:transform .4s}
+.sk:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.sk b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sk small{font-size:12px;color:var(--mute)}
+.sub{font-size:20px;font-weight:700;margin:0 0 16px;text-align:left}
+.learn .ic{background:#fff;color:var(--k);border:3px dashed var(--k)}
+</style>
+<section class="band skills" id="skills"><div class="wrap center">
+  <h2 class="boxh">SKILLS</h2>
+  <h3 class="sub">Using now</h3>
+  <div class="sgrid" id="now"></div>
+  <h3 class="sub">Learning</h3>
+  <div class="sgrid learn" id="learn"></div>
+</div></section>
+
+<style>
+.journey{background:var(--k);color:#fff}
+.journey .boxh{color:#fff}
+.jl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;text-align:left;align-items:stretch}
+.mapbox{position:relative;min-height:400px;border:1px solid var(--kl);border-radius:10px;overflow:hidden;background:var(--k2)}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.mapbox text{font-family:Poppins,sans-serif}
+.st{cursor:pointer}.st circle.r{transition:r .2s}.st:hover circle.r,.st.on circle.r{r:12}
+.st:focus{outline:none}.st:focus-visible circle.r{stroke:var(--on)}
+#route{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.2s ease-out .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.card{background:#fff;color:var(--ink);border-radius:10px;padding:24px;display:flex;flex-direction:column}
+.card .w{font-size:14px;font-weight:600;color:var(--mute)}
+.card h3{font-size:22px;margin:6px 0 4px}
+.card .co{font-weight:600;margin-bottom:10px}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin:5px 0}
+.card .nx{display:flex;gap:8px;margin-top:auto;padding-top:16px}
+.card .nx button{flex:1;min-height:44px;border:3px solid var(--k);background:#fff;font:700 14px Poppins,sans-serif;cursor:pointer}
+.card .nx button:hover{background:var(--k);color:#fff}
+.hint{font-size:14px;color:var(--kt);margin:-12px 0 18px}
+@media(max-width:860px){.jl{grid-template-columns:minmax(0,1fr)}.mapbox{min-height:560px}}
+</style>
+<section class="band journey" id="journey"><div class="wrap center">
+  <h2 class="boxh">MY JOURNEY</h2>
+  <p class="hint">Tap a station on the route to open that role</p>
+  <div class="jl">
+    <div class="mapbox" id="mapbox" role="group" aria-label="Career route map from 2012 to today"><svg id="map"></svg></div>
+    <div class="card" aria-live="polite"><div class="w" id="cw"></div><h3 id="ct"></h3><div class="co" id="cc"></div><ul id="cb"></ul>
+      <div class="nx"><button type="button" id="prev">← Earlier</button><button type="button" id="next">Later →</button></div></div>
+  </div>
+</div></section>
+
+<style>
+.projects{background:var(--g)}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:28px}
+.tabs button{min-height:44px;padding:0 20px;border:3px solid var(--k);background:transparent;font:600 15px Poppins,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.tabs button.on,.tabs button:hover{background:var(--k);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;text-align:left}
+.pj{background:#fff;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,opacity .3s}
+.pj:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(0,0,0,.16)}
+.pj.hide{display:none}
+.pj .top{background:var(--k);color:#fff;padding:18px 20px;position:relative;overflow:hidden}
+.pj .top::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;border:16px solid var(--k3);transition:transform .5s}
+.pj:hover .top::after{transform:scale(1.25)}
+.pj .k{font-size:12px;font-weight:600;color:var(--on)}
+.pj h3{font-size:20px;margin-top:4px;position:relative;z-index:1}
+.pj .bd{padding:16px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pj dl{margin:0;display:grid;grid-template-columns:5.2em 1fr;gap:6px 10px;font-size:14px}
+.pj dt{font-weight:700}.pj dd{margin:0;color:var(--ink);opacity:.85}
+.pj .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.pj .tg span{font-size:12px;font-weight:600;padding:3px 10px;background:var(--g2);border-radius:99px}
+</style>
+<section class="band projects" id="projects"><div class="wrap center">
+  <h2 class="boxh">PROJECTS</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="Filter projects"></div>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<style>
+.edu .two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;text-align:left}
+.edu .two div{border:3px solid var(--k);padding:18px 20px;transition:background .2s,color .2s}
+.edu .two div:hover{background:var(--k);color:#fff}
+.edu b{display:block;font-size:17px}
+.edu span{font-size:14px}
+@media(max-width:760px){.edu .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band edu"><div class="wrap center">
+  <h2 class="boxh">EDUCATION</h2>
+  <div class="two">
+    <div><b>Master of Computer Applications</b><span>Anna University, Tamil Nadu · 2008–2011</span></div>
+    <div><b>BSc Mathematics</b><span>Bharathiyar University, Tamil Nadu · 2004–2007</span></div>
+    <div><b>SnowPro Core</b><span>Snowflake certification · in progress</span></div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--k);color:#fff}
+.contact .boxh{color:#fff}
+.contact p.lead{max-width:56ch;margin:0 auto 30px;color:var(--kt)}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;text-align:left}
+.cgrid a,.cgrid div{display:block;padding:18px;border:2px solid var(--kl);border-radius:10px;text-decoration:none;transition:border-color .2s,transform .2s}
+.cgrid a:hover{border-color:#fff;transform:translateY(-3px)}
+.cgrid small{display:block;font-size:13px;color:var(--kt)}
+.cgrid span{font-weight:600;overflow-wrap:anywhere}
+.copy{margin-top:22px;min-height:46px;padding:0 24px;border:3px solid #fff;background:#fff;color:var(--onk);font:700 15px Poppins,sans-serif;cursor:pointer}
+.copy:hover{background:transparent;color:#fff}
+footer{background:var(--k2);color:var(--kt);font-size:14px;padding:22px max(5vw,16px);text-align:center}
+@media(max-width:860px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact"><div class="wrap center">
+  <h2 class="boxh">CONTACT</h2>
+  <p class="lead">Open to Senior Data Engineer, .NET Tech Lead, Forward Deployed Engineer and Data + AI roles. Available immediately, remote or in Coimbatore.</p>
+  <div class="cgrid">
+    <a href="mailto:shanmugamvasu@gmail.com"><small>Email</small><span>shanmugamvasu@gmail.com</span></a>
+    <a href="tel:+919095643614"><small>Phone</small><span>+91 90956 43614</span></a>
+    <a href="https://www.linkedin.com/in/vasu-shanmugam-230629422"><small>LinkedIn</small><span>vasu-shanmugam</span></a>
+    <a href="https://github.com/Shanmugamvasu"><small>GitHub</small><span>Shanmugamvasu</span></a>
+  </div>
+  <button class="copy" id="copy" type="button">Copy email address</button>
+</div></section>
+<footer>© 2026 Vasu Shanmugam · Coimbatore, Tamil Nadu, India</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// nav
+const nav=$('nav'),onS=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+$('burger').addEventListener('click',()=>{const o=$('links').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)});
+$('links').addEventListener('click',e=>{if(e.target.closest('a'))$('links').classList.remove('open')});
+
+// typed roles
+const roles=['Senior Data Engineer','.NET Full Stack Developer','Snowflake · SQL Server · Python','Data + AI Engineer'];
+if(!still){let ri=0,ci=roles[0].length,del=true;const t=$('typed');
+ const tick=()=>{const w=roles[ri];t.textContent=w.slice(0,ci);
+  if(del){if(ci>0){ci--;setTimeout(tick,30)}else{del=false;ri=(ri+1)%roles.length;setTimeout(tick,250)}}
+  else if(ci<roles[ri].length){ci++;setTimeout(tick,65)}else{del=true;setTimeout(tick,1800)}};
+ setTimeout(tick,2200);}
+
+// data-stream background
+const cv=$('streams'),cx=cv.getContext('2d');let pts=[],CW=0,CH=0;
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);CW=r.width;CH=r.height;cv.width=CW*d;cv.height=CH*d;cx.setTransform(d,0,0,d,0,0);
+ pts=Array.from({length:Math.round(CW*CH/9000)},()=>({x:Math.random()*CW,y:Math.random()*CH,v:.3+Math.random()*1.1,l:20+Math.random()*80}))};
+const frame=()=>{cx.clearRect(0,0,CW,CH);for(const p of pts){const g=cx.createLinearGradient(p.x-p.l,0,p.x,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,.55)');cx.strokeStyle=g;cx.lineWidth=1.2;cx.beginPath();cx.moveTo(p.x-p.l,p.y);cx.lineTo(p.x,p.y);cx.stroke();cx.fillStyle='#fff';cx.fillRect(p.x-1,p.y-1,2,2);p.x+=p.v;if(p.x-p.l>CW){p.x=0;p.y=Math.random()*CH}}if(!still)requestAnimationFrame(frame)};
+const roC=new ResizeObserver(()=>{size();if(still)frame()});roC.observe(cv);if(!still)requestAnimationFrame(frame);
+
+// counters
+const ioN=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||still)return;const b=e.target,n=+b.dataset.n,t0=performance.now();ioN.unobserve(b);
+ const step=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-(1-k)**3))+'+';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll('.nums b').forEach(b=>ioN.observe(b));
+
+// skills
+const now=[['C#','C# / .NET'],['ASP','ASP.NET Core','MVC · Razor'],['SF','Snowflake','Streams · Tasks'],['SQL','SQL Server','T-SQL'],['IS','SSIS · SSRS','SSAS'],['Py','Python','pipelines'],['EF','Entity Framework'],['MS','Microservices','RabbitMQ'],['RT','SignalR','real-time'],['M','.NET MAUI','mobile'],['JS','JavaScript','TypeScript · jQuery'],['R','ReactJS'],['AZ','Azure DevOps','CI/CD · Azure AD'],['ID','OAuth2 · JWT'],['D365','Dynamics 365','integration'],['SP','SharePoint'],['AI','AI coding','Copilot · Claude Code'],['NU','NUnit','testing']];
+const learn=[['LLM','LLM apps','Python'],['RAG','RAG','retrieval'],['AG','AI agents'],['SP','SnowPro Core','in progress']];
+const tile=([i,n,s])=>`<div class="sk"><div class="ic">${esc(i)}</div><b>${esc(n)}</b>${s?`<small>${esc(s)}</small>`:''}</div>`;
+$('now').innerHTML=now.map(tile).join('');$('learn').innerHTML=learn.map(tile).join('');
+
+// journey
+const J=[
+ {y:2012.2,s:'Sparkle',w:'Mar 2012 – Jul 2013 · India',t:'Software Developer (.NET)',c:'Sparkle Technology Services',b:['Windows and web apps for retail, school, transport and showroom inventory','Complex SQL Server 2005 queries','Crystal Reports billing with dot-matrix printer integration']},
+ {y:2013.6,s:'iGrid',w:'Aug 2013 – Sep 2015 · India',t:'Software Developer (SharePoint)',c:'iGrid Consulting Solution Services',b:['Custom SharePoint solutions with SAP integration','SSRS reporting','Forms-based authentication']},
+ {y:2015.8,s:'Consumer Cloud',w:'Oct 2015 – Aug 2017 · Singapore',t:'Senior Software Development Engineer',c:'Consumer Cloud Technology Services · client NCS',b:['Led offshore and onsite delivery','Transport, geo-fence and document management systems','.NET and SharePoint']},
+ {y:2017.7,s:'A-IT',w:'Sep 2017 – Aug 2018 · Singapore',t:'Software Consultant (.NET)',c:'A-IT Software Services · client Fujitec',b:['ERP, legacy and Field Service Management integrations']},
+ {y:2018.7,s:'Fujitec',w:'Sep 2018 – Jul 2020 · Singapore',t:'Senior System Analyst (.NET)',c:'Fujitec Singapore Corporation',b:['Supported and enhanced 20+ legacy systems for 400+ users','Introduced SharePoint Foundation']},
+ {y:2021.0,s:'Qantler',w:'Jan 2021 – Aug 2026 · India, US clients',t:'Technical Manager, .NET & Data Engineering',c:'Qantler Technologies',b:['Arhaus (US retail): SQL Server, Snowflake, SSIS and Python pipelines with CDC / Change Tracking','Monitored 100+ jobs, production support, Change Approval Board','Elite Parking (US): .NET and MAUI web, mobile and monitoring apps, Dynamics 365 integration']},
+ {y:2026.9,s:'Next role',w:'Now · Coimbatore or remote',t:'Open to work',c:'Immediate joiner',b:['Senior Data Engineer, .NET Tech Lead, Forward Deployed Engineer, Data + AI','Hands-on engineering and architecture']}
+];
+let cur=5;const Y0=2011.5,Y1=2027.5,SA=2015.7,SB=2020.6,mb=$('mapbox'),svg=$('map');
+const show=i=>{cur=i;const j=J[i];$('cw').textContent=j.w;$('ct').textContent=j.t;$('cc').textContent=j.c;$('cb').innerHTML=j.b.map(x=>`<li>${esc(x)}</li>`).join('');
+ svg.querySelectorAll('.st').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));$('prev').disabled=i===0;$('next').disabled=i===J.length-1};
+const draw=()=>{const W=mb.clientWidth,H=mb.clientHeight;if(!W||!H)return;const v=W<560;
+ const P=y=>v?50+(y-Y0)/(Y1-Y0)*(H-90):40+(y-Y0)/(Y1-Y0)*(W-80);
+ const a=P(SA),b=P(SB);let o='';
+ o+=v?`<rect x="0" y="${a}" width="${W}" height="${b-a}" style="fill:var(--k3)"/>`:`<rect x="${a}" y="0" width="${b-a}" height="${H}" style="fill:var(--k3)"/>`;
+ o+=v?`<text x="${W-14}" y="${a+22}" text-anchor="end" font-size="13" font-weight="700" style="fill:var(--kt)">SINGAPORE</text><text x="${W-14}" y="24" text-anchor="end" font-size="13" font-weight="700" style="fill:var(--kt);opacity:.6">INDIA</text>`
+     :`<text x="${(a+b)/2}" y="${H-16}" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--kt)">SINGAPORE</text><text x="${a/2}" y="${H-16}" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--kt);opacity:.6">INDIA</text><text x="${(b+W)/2}" y="${H-16}" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--kt);opacity:.6">INDIA</text>`;
+ const step=(!v&&W<700)?2:1;
+ for(let y=2012;y<=2026;y+=step){const p=P(y);o+=v?`<text x="14" y="${p+4}" font-size="12" style="fill:var(--kt);opacity:.75">${y}</text>`:`<text x="${p}" y="26" text-anchor="middle" font-size="12" style="fill:var(--kt);opacity:.75">${y}</text>`}
+ const mid=v?W*.36:H*.52,amp=v?W*.08:H*.13;
+ const pt=j=>{const p=P(j.y),q=mid+Math.sin((j.y-Y0)*1.25)*amp;return v?[q,p]:[p,q]};const Q=J.map(pt);
+ let d=`M${Q[0][0]} ${Q[0][1]}`;for(let i=1;i<Q.length;i++){const[x0,y0]=Q[i-1],[x1,y1]=Q[i];d+=v?` C${x0} ${(y0+y1)/2} ${x1} ${(y0+y1)/2} ${x1} ${y1}`:` C${(x0+x1)/2} ${y0} ${(x0+x1)/2} ${y1} ${x1} ${y1}`}
+ o+=`<path d="${d}" fill="none" style="stroke:var(--kl)" stroke-width="10" stroke-linecap="round"/><path id="route" d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+ J.forEach((j,i)=>{const[x,y]=Q[i],last=i===J.length-1;let tx,ty,an;
+  if(v){tx=x+24;ty=y+5;an='start'}else{an=last?'end':'middle';tx=last?x+10:x;ty=i%2?y+36:y-24}
+  o+=`<g class="st" data-i="${i}" tabindex="0" role="button" aria-label="${esc(j.t)}, ${esc(j.w)}"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle class="r" cx="${x}" cy="${y}" r="9" style="fill:${last?'var(--on)':'var(--k)'}" stroke="#fff" stroke-width="4"/><text x="${tx}" y="${ty}" text-anchor="${an}" font-size="14" font-weight="700" style="fill:${last?'var(--on)':'#fff'}">${esc(j.s)}</text></g>`});
+ svg.innerHTML=o;const r=$('route');r.style.setProperty('--len',Math.ceil(r.getTotalLength()));show(cur)};
+const roM=new ResizeObserver(draw);roM.observe(mb);
+svg.addEventListener('click',e=>{const g=e.target.closest('.st');if(g)show(+g.dataset.i)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.st');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+g.dataset.i)}});
+$('prev').addEventListener('click',()=>cur>0&&show(cur-1));$('next').addEventListener('click',()=>cur<J.length-1&&show(cur+1));
+
+// projects
+const PJ=[
+ {k:'data',t:'Retail data integration',ro:'Technical Manager',cl:'Arhaus LLC, USA',wh:'Incremental loads from SQL Server into Snowflake using CDC and Change Tracking, with reconciliation checks',sc:'100+ active jobs monitored; changes taken through CAB',tg:['Snowflake','SQL Server','SSIS','Python']},
+ {k:'net mobile',t:'Text-to-pay parking',ro:'Feature owner',cl:'Elite Parking Services of America',wh:'Drivers scan a QR code at lot entry and exit; the fee is worked out from start and end time',sc:'Part of a suite of web, mobile and monitoring apps',tg:['.NET','.NET MAUI','SignalR']},
+ {k:'net',t:'Parking platform services',ro:'Technical Manager',cl:'Elite Parking Services of America',wh:'Microservices with message queues, secured with Azure AD and OAuth2 / JWT; monthly payment reconciliation',sc:'Dynamics 365 data integration',tg:['ASP.NET Core','RabbitMQ','EF','NUnit']},
+ {k:'net',t:'Transport & geo-fence systems',ro:'Senior SDE, delivery lead',cl:'NCS, Singapore',wh:'Transport, geo-fence and document management systems, led across onsite and offshore teams',sc:'Onsite and offshore team delivery',tg:['.NET','SharePoint','SQL Server']},
+ {k:'net data',t:'Enterprise integration',ro:'Consultant / Analyst',cl:'Fujitec Singapore',wh:'ERP, legacy and Field Service Management integration; enhancements across 20+ legacy systems',sc:'400+ users; introduced SharePoint Foundation',tg:['.NET','SharePoint','SQL Server']},
+ {k:'data',t:'SharePoint + SAP reporting',ro:'Developer',cl:'iGrid Consulting',wh:'Custom SharePoint solutions pulling from SAP, with SSRS reports and forms-based sign-in',sc:'Enterprise intranet reporting',tg:['SharePoint','SAP','SSRS']}
+];
+const TB=[['all','All'],['data','Data engineering'],['net','.NET apps'],['mobile','Mobile']];
+$('tabs').innerHTML=TB.map(([k,n],i)=>`<button type="button" data-k="${k}" class="${i?'':'on'}" aria-pressed="${!i}">${n}</button>`).join('');
+$('pgrid').innerHTML=PJ.map(p=>`<article class="pj" data-k="${p.k}"><div class="top"><div class="k">${esc(p.cl)}</div><h3>${esc(p.t)}</h3></div><div class="bd"><dl><dt>Role</dt><dd>${esc(p.ro)}</dd><dt>What</dt><dd>${esc(p.wh)}</dd><dt>Scale</dt><dd>${esc(p.sc)}</dd></dl><div class="tg">${p.tg.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></article>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+ $('tabs').querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+ document.querySelectorAll('.pj').forEach(p=>p.classList.toggle('hide',k!=='all'&&!p.dataset.k.split(' ').includes(k)))});
+
+// copy
+$('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('shanmugamvasu@gmail.com');b.textContent='Copied ✓'}catch(_){b.textContent='shanmugamvasu@gmail.com'}setTimeout(()=>b.textContent='Copy email address',2500)});
+}
+</script>
+</body>
+</html>
